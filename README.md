@@ -2,6 +2,10 @@
 
 [中文](README_zh.md) | English
 
+Repository: [YuaXan/dsh-markdown-render-plus](https://github.com/YuaXan/dsh-markdown-render-plus)
+
+[![CI](https://github.com/YuaXan/dsh-markdown-render-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/YuaXan/dsh-markdown-render-plus/actions/workflows/ci.yml)
+
 A DSH Web plugin that brings Kramdown-style HTML and Mermaid support to
 Markdown file previews.
 
@@ -41,42 +45,30 @@ see [Limitations](#limitations).
 
 Requirements: DSH Web profile, tested with `0.2.2-rc.1`.
 
-### From the DSH plugin UI
+### From npm
 
-Open **Settings → Plugins → Add plugin** and enter either:
+Open **Settings → Plugins → Add plugin** and enter:
 
 ```text
 dsh-markdown-render-plus
 ```
 
-for the npm package, or the absolute directory of this checkout for a local
-install.
-
-### From the CLI
+Or install from a terminal:
 
 ```powershell
-# npm package (after publishing)
 dsh plugin --profile web add dsh-markdown-render-plus
+```
 
-# local checkout
+### From a local checkout
+
+Point DSH at the absolute directory of this checkout:
+
+```powershell
 dsh plugin --profile web add <absolute package directory>
 ```
 
-`dsh plugin` forwards to pnpm; Git URLs and local paths work the same way as in
-the plugin UI.
-
-### npm publication status
-
-The package is prepared for npm as `dsh-markdown-render-plus` and
-`npm publish --dry-run` passes, but it has not been published to the public
-registry yet. The npm name returns 404 until a maintainer runs:
-
-```powershell
-npm login
-npm publish
-```
-
-Use the local-directory form until then.
+The same directory can be entered in **Settings → Plugins → Add plugin**.
+`dsh plugin` forwards to pnpm, so Git URLs and local paths follow pnpm rules.
 
 ### Verify
 

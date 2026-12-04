@@ -22,6 +22,10 @@ All notable changes to this project are documented here. The format follows
 - Automated renderer tests backed by jsdom, plus relative-link resolution
   tests.
 - Security documentation, contribution guide, CI workflow, and MIT license.
+- GitHub Actions `Publish npm` workflow with trusted publishing (OIDC) and an
+  `NPM_TOKEN` first-publish fallback, plus `PUBLISHING.md`. It runs on version
+  tag pushes or published GitHub Releases, uses per-tag concurrency, and skips
+  a version already present on npm.
 
 ### Changed
 
@@ -30,7 +34,8 @@ All notable changes to this project are documented here. The format follows
 - Mermaid fences in HTML documents render through the new renderer's
   placeholder hosts; the native path keeps the existing split renderer.
 - README and README_zh were rewritten for an open-source audience, with no
-  screenshots or machine-specific paths.
+  screenshots or machine-specific paths. Installation stays user-facing;
+  first-publish status and release automation live in `PUBLISHING.md`.
 - Package version and metadata prepared for npm publication as
   `dsh-markdown-render-plus`.
 

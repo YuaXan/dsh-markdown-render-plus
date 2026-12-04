@@ -2,6 +2,10 @@
 
 [English](README.md) | 中文
 
+仓库：[YuaXan/dsh-markdown-render-plus](https://github.com/YuaXan/dsh-markdown-render-plus)
+
+[![CI](https://github.com/YuaXan/dsh-markdown-render-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/YuaXan/dsh-markdown-render-plus/actions/workflows/ci.yml)
+
 一个 DSH Web 插件，为 Markdown 文件预览带来 Kramdown 风格的 HTML 与 Mermaid 支持。
 
 纯 Markdown 文档继续使用 DSH 原生渲染器；包含原始 HTML 的文档会切换到按需加载的专用 HTML 渲染器，支持：
@@ -37,7 +41,7 @@
 
 环境要求：DSH Web profile，已在 `0.2.2-rc.1` 上验证。
 
-### 从 DSH 插件页安装
+### 从 npm 安装
 
 打开「设置 → 插件 → 添加插件」，填入：
 
@@ -45,30 +49,21 @@
 dsh-markdown-render-plus
 ```
 
-或者填入本包在磁盘上的绝对目录，用于本地安装。
-
-### 从命令行安装
+或在终端执行：
 
 ```powershell
-# npm 包（发布后）
 dsh plugin --profile web add dsh-markdown-render-plus
+```
 
-# 本地目录
+### 从本地目录安装
+
+在插件页填入本包的绝对目录，或在终端执行：
+
+```powershell
 dsh plugin --profile web add <本包绝对目录>
 ```
 
-`dsh plugin` 会把参数转发给 pnpm；Git 地址和本地路径的用法与插件页一致。
-
-### npm 发布状态
-
-包名已准备为 `dsh-markdown-render-plus`，`npm publish --dry-run` 已通过，但尚未发布到公共 npm 源。在维护者执行以下命令之前，npm 包名会返回 404：
-
-```powershell
-npm login
-npm publish
-```
-
-请先使用本地目录方式安装。
+`dsh plugin` 会把参数转发给 pnpm；Git 地址和本地路径遵循 pnpm 规则。
 
 ### 验证
 

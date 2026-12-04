@@ -4,3 +4,7 @@ node_modules/
 .DS_Store
 Thumbs.db
 _*
+.npmrc
+.env
+.env.*
+*.pem

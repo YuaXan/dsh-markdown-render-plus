@@ -81,6 +81,11 @@ output.
 
 Report vulnerabilities according to `SECURITY.md`, not in a public issue.
 
+## Publishing
+
+Releases are published by `.github/workflows/publish.yml`; see
+`PUBLISHING.md` for trusted publishing setup, versioning, and troubleshooting.
+
 ## Pull request checklist
 
 - [ ] `npm test` passes.
