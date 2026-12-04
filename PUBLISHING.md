@@ -132,6 +132,8 @@ and publishes the current `package.json` version if it is not already on npm.
 ### Tag rules
 
 - Use the `v` prefix: `v1.3.1` for `1.3.1`.
+- Bump `package.json` before tagging. A tag alone does not change the
+  package version; the workflow checks the `package.json` at the tag commit.
 - Use annotated tags; `npm version` does this by default.
 - The workflow file must exist in the commit the tag points to. Tagging an old
   commit that predates `.github/workflows/publish.yml` will not run it.
@@ -168,7 +170,7 @@ trusted publishing later without editing the workflow.
 | Provenance missing | Source repository is private, or publishing bypassed trusted publishing |
 | Workflow fails `git diff --exit-code` | `npm run build` produced different bundles; rebuild locally and commit |
 | Publish skipped, trusted publisher still pending | The current version already exists on npm; bump the version and push a new tag |
-| Tag check fails | `package.json` version and pushed tag (`v1.3.0` → `1.3.0`) differ |
+| Tag check fails: `package.json is 1.3.0 but tag is 1.3.1` | The tag was created without bumping `package.json`, or it points to an older commit. Delete/recreate the tag after `npm version`, or bump to a fresh version. |
 
 Trusted publisher settings are matched on the exact owner, repository, workflow
 filename, and environment. A renamed repository or workflow file requires
