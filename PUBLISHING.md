@@ -71,6 +71,27 @@ automatically; `--provenance` is not required.
 If trusted publishing is configured, the workflow's `Publish` step takes the
 first branch because `NPM_TOKEN` is empty.
 
+### Verify the trusted publisher (48-hour window)
+
+A newly created trusted publisher is marked **pending verification** and must
+successfully publish once within 48 hours. Verification requires a publish
+through that OIDC configuration, not just a manual token publish.
+
+If the current `package.json` version already exists on npm, the workflow's
+"already on npm" check skips the publish step and therefore does **not** verify
+the configuration. Bump to a version that is not on npm and push a new tag
+before the npm deadline:
+
+```powershell
+npm version patch --message "chore(release): %s"
+git push origin main --follow-tags
+```
+
+After a successful OIDC publish, npm binds the configuration to the repository's
+immutable identity and the pending state clears. Editing or recreating the
+configuration restarts the 48-hour window; changing the repository or workflow
+requires a new trust relationship.
+
 ## Release process (tag-driven)
 
 The workflow triggers on a version tag push. GitHub Releases are optional and
@@ -146,6 +167,7 @@ trusted publishing later without editing the workflow.
 | `ENEEDAUTH` | Neither trusted publishing nor `NODE_AUTH_TOKEN` is configured |
 | Provenance missing | Source repository is private, or publishing bypassed trusted publishing |
 | Workflow fails `git diff --exit-code` | `npm run build` produced different bundles; rebuild locally and commit |
+| Publish skipped, trusted publisher still pending | The current version already exists on npm; bump the version and push a new tag |
 | Tag check fails | `package.json` version and pushed tag (`v1.3.0` → `1.3.0`) differ |
 
 Trusted publisher settings are matched on the exact owner, repository, workflow
