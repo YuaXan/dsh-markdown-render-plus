@@ -1,6 +1,6 @@
 {
   "name": "dsh-markdown-render-plus",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Kramdown-style HTML and Mermaid rendering for DSH Markdown file previews.",
   "type": "module",
   "license": "MIT",
