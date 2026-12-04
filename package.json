@@ -1,0 +1,77 @@
+{
+  "name": "dsh-markdown-render-plus",
+  "version": "1.3.0",
+  "description": "Kramdown-style HTML and Mermaid rendering for DSH Markdown file previews.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "markdown",
+    "mermaid",
+    "html",
+    "preview",
+    "kramdown",
+    "sanitizer"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "client.mermaid.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "README_zh.md",
+    "demo.md",
+    "src/**",
+    "test/**",
+    "tools/**",
+    "vendor/**",
+    "client.html-renderer.js",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "LICENSE",
+    "LICENSES/**",
+    "THIRD_PARTY.md",
+    "CODE_OF_CONDUCT.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-sidebar-documentpreview"
+      ]
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "dompurify": "^3.2.6",
+    "esbuild": "^0.25.5",
+    "jsdom": "^25.0.1",
+    "markdown-it": "^14.1.0",
+    "markdown-it-footnote": "^4.0.0"
+  },
+  "scripts": {
+    "build": "node tools/build-client.mjs",
+    "test": "node --test test/converter.test.mjs test/html-detect.test.mjs test/html-blocks.test.mjs test/mermaid-fences.test.mjs test/client.test.mjs test/renderer.test.mjs test/markdown-links.test.mjs"
+  },
+  "engines": {
+    "dsh": ">=0.2.2-rc.1"
+  }
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+  <body>
+    <div id="out">pending</div>
+    <script src="../vendor/mermaid.min.js"></script>
+    <script>
+      (async () => {
+        try {
+          mermaid.initialize({
+            startOnLoad: false,
+            securityLevel: "strict",
+            theme: "default",
+          });
+          const { svg } = await mermaid.render(
+            "test-mermaid",
+            "graph TD\n  A[开始] --> B{判断}\n  B -->|是| C[结束]\n  B -->|否| A",
+          );
+          document.getElementById("out").textContent = svg.includes("<svg")
+            ? "OK " + svg.length
+            : "NO_SVG";
+        } catch (error) {
+          document.getElementById("out").textContent =
+            "ERR " + (error && error.message ? error.message : error);
+        }
+      })();
+    </script>
+  </body>
+</html>

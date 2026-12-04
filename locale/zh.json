@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Markdown 渲染增强",
+    "description": "在 Markdown 文件预览中提供 Kramdown 风格的 HTML 与 Mermaid 渲染。"
+  }
+}

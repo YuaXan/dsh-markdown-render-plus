@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Markdown rendering plus",
+    "description": "Kramdown-style HTML and Mermaid rendering inside Markdown file previews."
+  }
+}

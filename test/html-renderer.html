@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+  <body>
+    <pre id="out">pending</pre>
+    <script>
+      window.__ModuleLoader__ = {
+        load(definition) {
+          window.__rendererDefinition = definition;
+        },
+      };
+    </script>
+    <script src="../client.html-renderer.js"></script>
+    <script>
+      const sample = [
+        "# Title",
+        "",
+        "A <span style=\"color: red;\">red</span> word and <kbd>Ctrl</kbd>.",
+        "",
+        "<details>",
+        "<summary>More</summary>",
+        "",
+        "**bold** and [link](https://example.com)",
+        "",
+        "</details>",
+        "",
+        '<img src="image.png" alt="x" width="120" height="60">',
+        "",
+        '<iframe src="https://example.com/embed"></iframe>',
+        "",
+        "<script>alert(1)<\/script>",
+        "",
+        '<table><tr><td rowspan="2">A</td><td>B</td></tr></table>',
+      ].join("\n");
+      try {
+        const module = window.__rendererDefinition.factory(() => {});
+        const renderer = module.createHtmlRenderer({
+          resolveImage: (src) => (src === "image.png" ? "/api/file?path=x" : src),
+        });
+        document.getElementById("out").textContent = renderer.render(sample);
+      } catch (error) {
+        document.getElementById("out").textContent =
+          "ERR " + (error && error.stack ? error.stack : error);
+      }
+    </script>
+  </body>
+</html>
