@@ -4,8 +4,6 @@ on:
   push:
     tags:
       - "v*"
-  release:
-    types: [published]
   workflow_dispatch:
 
 concurrency:
@@ -49,7 +47,7 @@ jobs:
           NAME=$(node -p "require('./package.json').name")
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "name=${NAME}" >> "$GITHUB_OUTPUT"
-          if [ "${GITHUB_EVENT_NAME}" = "release" ] || [ "${GITHUB_EVENT_NAME}" = "push" ]; then
+          if [ "${GITHUB_EVENT_NAME}" = "push" ]; then
             TAG="${GITHUB_REF_NAME#v}"
             if [ "${VERSION}" != "${TAG}" ]; then
               echo "package.json is ${VERSION} but tag is ${TAG}" >&2

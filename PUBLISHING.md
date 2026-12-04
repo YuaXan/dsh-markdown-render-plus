@@ -71,48 +71,59 @@ automatically; `--provenance` is not required.
 If trusted publishing is configured, the workflow's `Publish` step takes the
 first branch because `NPM_TOKEN` is empty.
 
-## Release process
+## Release process (tag-driven)
 
-1. Bump the version and create a Git tag:
+The workflow triggers on a version tag push. GitHub Releases are optional and
+are not required for publishing.
+
+1. Start from a clean working tree with CI passing.
+
+2. Bump the version and create an annotated tag:
 
    ```powershell
-   npm version patch   # or minor / major
-   git push --follow-tags
+   npm version patch --message "chore(release): %s"
+   git push origin main --follow-tags
    ```
 
-2. On GitHub, open **Releases → Draft a new release**, choose the tag just
-   pushed, and publish the release.
+   `npm version` updates `package.json`, creates the release commit, and creates
+   an annotated `vX.Y.Z` tag. `--follow-tags` pushes that annotated tag with the
+   branch. If the branch already has an upstream, `git push --follow-tags` is
+   enough.
 
-3. The workflow can start from either event:
-   - **tag push** (`v*`): publishing starts as soon as the tag is pushed;
-   - **Release published**: useful when releases are created from an existing
-     tag, or when the tag workflow did not run.
-
-   Both paths run the same checks:
+3. The tag push starts the **Publish npm** workflow. It:
+   - checks that the tag matches `package.json` version;
    - installs from the lockfile;
    - runs the test suite;
    - rebuilds the checked-in browser bundles;
    - fails if the generated bundles are stale;
-   - fails if the tag does not match `package.json` version;
-   - skips publishing when that exact version already exists on npm.
+   - skips publishing when that exact version already exists on npm;
+   - publishes through trusted publishing or the `NPM_TOKEN` fallback.
 
-   The workflow uses a concurrency group per tag, so a tag push and a Release
-   for the same version cannot publish twice. The second run exits green after
-   the "already on npm" check.
+4. Confirm the version on npmjs.com and the run in GitHub Actions.
 
-4. Confirm the result on npmjs.com and in the workflow log.
+5. Optionally create a GitHub Release from the same tag for release notes. It
+   does not trigger a second publish; the tag push already did.
 
 For a manual publish of the current default-branch version, run
-**Actions → Publish npm → Run workflow**.
+**Actions → Publish npm → Run workflow**. Manual dispatch skips the tag check
+and publishes the current `package.json` version if it is not already on npm.
 
-### Tag or Release?
+### Tag rules
 
-- `git push --follow-tags` is the shortest path: tag push publishes
-  immediately.
-- Publishing a GitHub Release is the better audit trail: it captures release
-  notes and still works if the tag was pushed before the workflow was added.
-- Do both if you like: the second trigger is idempotent and skips the existing
-  version.
+- Use the `v` prefix: `v1.3.1` for `1.3.1`.
+- Use annotated tags; `npm version` does this by default.
+- The workflow file must exist in the commit the tag points to. Tagging an old
+  commit that predates `.github/workflows/publish.yml` will not run it.
+- Protect `v*` tags in **GitHub → Settings → Rules → Tags**. Creating a tag is
+  effectively publish permission, so only maintainers should be able to do it.
+- Do not move or delete a tag after its version is published. Bump the version
+  instead.
+- `git push --follow-tags` only pushes annotated tags. If your branch has no
+  upstream, use `git push origin main --follow-tags`. For a lightweight tag,
+  push it explicitly: `git push origin v1.3.1`.
+- If the tagged workflow fails before publishing, fix the workflow and use
+  `workflow_dispatch` for that version, or delete and recreate the tag while it
+  is still protected by your tag rules.
 
 ## Authentication decision in the workflow
 
@@ -135,7 +146,7 @@ trusted publishing later without editing the workflow.
 | `ENEEDAUTH` | Neither trusted publishing nor `NODE_AUTH_TOKEN` is configured |
 | Provenance missing | Source repository is private, or publishing bypassed trusted publishing |
 | Workflow fails `git diff --exit-code` | `npm run build` produced different bundles; rebuild locally and commit |
-| Tag check fails | `package.json` version and release tag (`v1.3.0` → `1.3.0`) differ |
+| Tag check fails | `package.json` version and pushed tag (`v1.3.0` → `1.3.0`) differ |
 
 Trusted publisher settings are matched on the exact owner, repository, workflow
 filename, and environment. A renamed repository or workflow file requires

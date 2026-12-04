@@ -24,8 +24,8 @@ All notable changes to this project are documented here. The format follows
 - Security documentation, contribution guide, CI workflow, and MIT license.
 - GitHub Actions `Publish npm` workflow with trusted publishing (OIDC) and an
   `NPM_TOKEN` first-publish fallback, plus `PUBLISHING.md`. It runs on version
-  tag pushes or published GitHub Releases, uses per-tag concurrency, and skips
-  a version already present on npm.
+  tag pushes (plus manual dispatch), uses per-tag concurrency, and skips a
+  version already present on npm.
 
 ### Changed
 
